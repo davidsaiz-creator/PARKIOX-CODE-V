@@ -121,3 +121,6 @@ public class FotoEspacio implements Serializable {
             "}";
     }
 }
+.
+.
+.
