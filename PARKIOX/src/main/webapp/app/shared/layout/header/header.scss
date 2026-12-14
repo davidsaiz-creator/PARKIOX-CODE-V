@@ -39,7 +39,11 @@ Development Ribbon
 Navbar styles
 ========================================================================== */
 .navbar-brand {
+  display: inline-flex;
+  align-items: center;
   overflow: hidden;
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .jh-navbar .navbar-nav .nav-link {
@@ -54,23 +58,39 @@ Navbar styles
 }
 
 .brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
   &:hover {
     text-decoration: none;
   }
+
   .brand-icon {
-    height: 35px;
-    width: auto;
-    display: inline-block;
-    img {
-      width: 45px;
+    height: 38px;
+    width: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    img,
+    svg {
+      width: 38px;
+      height: 38px;
+      display: block;
     }
   }
 }
 
 .brand-title {
   font-size: 1.25rem;
-  margin-left: 0.25rem;
+  line-height: 1;
+  margin-left: 0;
+  display: inline-flex;
+  align-items: center;
   color: $header-color;
+
   &:hover {
     color: $header-color-hover;
     text-decoration: none;
