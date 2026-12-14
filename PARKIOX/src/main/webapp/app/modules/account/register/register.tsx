@@ -310,7 +310,7 @@ export const RegisterPage = () => {
                     validate={{
                       required: { value: true, message: 'Su nombre de usuario es obligatorio.' },
                       pattern: {
-                        value: /^[a-zA-Z0-9!$&*+=?^_`{|}~.-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$|^[_.@A-Za-z0-9-]+$/,
+                        value: /^[a-zA-Z0-9!$&*+=?^_`{|}~.-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$|^[_.@A-Za-z0-9 -]+$/,
                         message: 'Su nombre de usuario no es válido.',
                       },
                       minLength: { value: 1, message: 'Su nombre de usuario debe tener al menos 1 caracter.' },
