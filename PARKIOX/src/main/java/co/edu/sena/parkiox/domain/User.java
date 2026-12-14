@@ -230,5 +230,3 @@ public class User extends AbstractAuditingEntity<Long> implements Serializable {
     }
 }
 
-manimotola.jakarta
-para borrar a borrar
