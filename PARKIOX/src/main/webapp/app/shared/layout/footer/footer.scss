@@ -1,0 +1,38 @@
+.parkiox-footer {
+  width: 100%;
+  background-color: #181a1f;
+  color: #adb5bd;
+  border-top: 1px solid #2b303a;
+  margin-top: 0;
+  margin-bottom: 0;
+  flex-shrink: 0;
+
+  .footer-tagline {
+    font-size: 0.875rem;
+    color: #9aa0ac;
+  }
+
+  .footer-links {
+    a {
+      color: #dee2e6;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: #ffc107;
+      }
+    }
+  }
+
+  .footer-copy {
+    color: #f8f9fa;
+    font-weight: 600;
+  }
+
+  .footer-subcopy {
+    color: #868e96;
+    font-size: 0.78rem;
+  }
+}

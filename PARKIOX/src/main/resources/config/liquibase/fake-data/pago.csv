@@ -1,0 +1,11 @@
+id;monto;metodo_pago;estado_pago;referencia_externa;fecha_de_creacion;procesado_en;comprobante_url;reserva_id
+1;21342.21;NEQUI;APROBADO;switchboard fond;2023-12-05T21:44:40;2023-12-05T03:31:19;pace coolly shameless;1
+2;13277.15;EFECTIVO;APROBADO;guide;2023-12-05T16:29:57;2023-12-05T16:56:40;silt watery gee;2
+3;8452.99;PSE;PENDIENTE;harvest;2023-12-05T11:19:17;2023-12-05T04:05:46;drat;3
+4;14422.03;PSE;RECHAZADO;whoa likewise row;2023-12-05T20:28:03;2023-12-05T06:46:30;hm circumference;4
+5;16723.74;NEQUI;PENDIENTE;though;2023-12-05T02:49:35;2023-12-05T04:18:46;wolf;5
+6;32301.23;TARJETA_CREDITO;RECHAZADO;sparse ha gradient;2023-12-05T11:15:13;2023-12-05T01:15:30;devastation;6
+7;914.82;EFECTIVO;APROBADO;shore intent deduction;2023-12-05T08:01:24;2023-12-05T04:21:30;yum plus intermesh;7
+8;12054.81;EFECTIVO;PENDIENTE;reorganisation oof;2023-12-05T17:18:09;2023-12-05T11:12:50;liberalize;8
+9;13124.72;PSE;PENDIENTE;hm table;2023-12-05T21:57:18;2023-12-05T18:48:51;huzzah serenade;9
+10;1116.93;EFECTIVO;APROBADO;come bah;2023-12-05T04:25:17;2023-12-05T03:32:55;boldly down hydrolyse;10

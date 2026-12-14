@@ -1,0 +1,11 @@
+export enum MetodoPago {
+  NEQUI = 'NEQUI',
+
+  PSE = 'PSE',
+
+  TARJETA_CREDITO = 'TARJETA_CREDITO',
+
+  TARJETA_DEBITO = 'TARJETA_DEBITO',
+
+  EFECTIVO = 'EFECTIVO',
+}

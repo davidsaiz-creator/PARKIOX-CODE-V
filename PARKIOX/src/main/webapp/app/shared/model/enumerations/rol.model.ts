@@ -1,0 +1,5 @@
+export enum Rol {
+  ARRENDADOR = 'ARRENDADOR',
+
+  ARRENDATARIO = 'ARRENDATARIO',
+}

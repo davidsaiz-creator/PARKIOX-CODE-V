@@ -1,0 +1,451 @@
+// Override Bootstrap variables
+@import 'bootstrap-variables';
+@import 'bootswatch/dist/lux/variables';
+// Import Bootstrap source files from node_modules
+@import 'bootstrap/scss/bootstrap';
+@import 'bootswatch/dist/lux/bootswatch';
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: #050505;
+  color: #f5b718;
+}
+
+a {
+  color: #f5b718;
+  font-weight: bold;
+
+  &:hover {
+    color: #ffd55a;
+  }
+}
+
+*,
+*::before,
+*::after {
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-top: 90px; // Espacio suficiente para que el navbar fijo no tape los títulos
+  padding-bottom: 0;
+  background-color: #050505;
+
+  .view-container {
+    flex: 1 0 auto;
+    width: 100%;
+    overflow-x: hidden;
+    padding: 1rem;
+    background-color: #050505;
+
+    .card {
+      padding: 1rem;
+      background-color: #121212;
+      color: #f5b718;
+      border: 1px solid rgba(245, 183, 24, 0.3);
+      border-radius: 14px;
+    }
+
+    .view-routes {
+      > div {
+        min-height: 100%;
+      }
+    }
+  }
+}
+
+.fullscreen {
+  position: fixed;
+  top: 100px;
+  left: 0;
+  width: 99% !important;
+  height: calc(100vh - 110px) !important;
+  margin: 5px;
+  z-index: 1000;
+  padding: 5px 25px 50px 25px !important;
+}
+
+/* ==========================================================================
+Browser Upgrade Prompt
+========================================================================== */
+
+.browserupgrade {
+  margin: 0.2em 0;
+  background: #ccc;
+  color: #000;
+  padding: 0.2em 0;
+}
+
+/* ==========================================================================
+Custom button styles
+========================================================================== */
+
+.icon-button > .btn {
+  background-color: transparent;
+  border-color: transparent;
+  padding: 0.5rem;
+  line-height: 1rem;
+
+  &:hover {
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  &:focus {
+    -webkit-box-shadow: none;
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+Generic styles
+========================================================================== */
+
+/* Temporary workaround for react-bootstrap validation */
+.invalid-feedback {
+  display: inline;
+  color: #ff9b9b !important;
+}
+
+/* other generic styles */
+
+.title {
+  font-size: 1.25em;
+  margin: 1px 10px 1px 10px;
+}
+
+.description {
+  font-size: 0.9em;
+  margin: 1px 10px 1px 10px;
+}
+
+.shadow {
+  box-shadow:
+    rgba(0, 0, 0, 0.12) 0 1px 6px,
+    rgba(0, 0, 0, 0.12) 0 1px 4px;
+  border-radius: 2px;
+}
+
+.error {
+  color: white;
+  background-color: red;
+}
+
+.w-40 {
+  width: 40% !important;
+}
+
+.w-60 {
+  width: 60% !important;
+}
+
+.break {
+  white-space: normal;
+  word-break: break-all;
+}
+
+.break-word {
+  white-space: normal;
+  word-break: keep-all;
+}
+
+.preserve-space {
+  white-space: pre-wrap;
+}
+
+/* padding helpers */
+
+@mixin pad($size, $side) {
+  @if $size == '' {
+    @if $side == '' {
+      .pad {
+        padding: 10px !important;
+      }
+    } @else {
+      .pad {
+        padding-#{$side}: 10px !important;
+      }
+    }
+  } @else {
+    @if $side == '' {
+      .pad-#{$size} {
+        padding: #{$size}px !important;
+      }
+    } @else {
+      .pad-#{$size}-#{$side} {
+        padding-#{$side}: #{$size}px !important;
+      }
+    }
+  }
+}
+
+@include pad('', '');
+@include pad('2', '');
+@include pad('3', '');
+@include pad('5', '');
+@include pad('10', '');
+@include pad('20', '');
+@include pad('25', '');
+@include pad('30', '');
+@include pad('50', '');
+@include pad('75', '');
+@include pad('100', '');
+@include pad('4', 'top');
+@include pad('5', 'top');
+@include pad('10', 'top');
+@include pad('20', 'top');
+@include pad('25', 'top');
+@include pad('30', 'top');
+@include pad('50', 'top');
+@include pad('75', 'top');
+@include pad('100', 'top');
+@include pad('4', 'bottom');
+@include pad('5', 'bottom');
+@include pad('10', 'bottom');
+@include pad('20', 'bottom');
+@include pad('25', 'bottom');
+@include pad('30', 'bottom');
+@include pad('50', 'bottom');
+@include pad('75', 'bottom');
+@include pad('100', 'bottom');
+@include pad('5', 'right');
+@include pad('10', 'right');
+@include pad('20', 'right');
+@include pad('25', 'right');
+@include pad('30', 'right');
+@include pad('50', 'right');
+@include pad('75', 'right');
+@include pad('100', 'right');
+@include pad('5', 'left');
+@include pad('10', 'left');
+@include pad('20', 'left');
+@include pad('25', 'left');
+@include pad('30', 'left');
+@include pad('50', 'left');
+@include pad('75', 'left');
+@include pad('100', 'left');
+
+@mixin no-padding($side) {
+  @if $side == 'all' {
+    .no-padding {
+      padding: 0 !important;
+    }
+  } @else {
+    .no-padding-#{$side} {
+      padding-#{$side}: 0 !important;
+    }
+  }
+}
+
+@include no-padding('left');
+@include no-padding('right');
+@include no-padding('top');
+@include no-padding('bottom');
+@include no-padding('all');
+
+/* end of padding helpers */
+
+.no-margin {
+  margin: 0;
+}
+
+@mixin voffset($size) {
+  @if $size == '' {
+    .voffset {
+      margin-top: 2px !important;
+    }
+  } @else {
+    .voffset-#{$size} {
+      margin-top: #{$size}px !important;
+    }
+  }
+}
+
+@include voffset('');
+@include voffset('5');
+@include voffset('10');
+@include voffset('15');
+@include voffset('30');
+@include voffset('40');
+@include voffset('60');
+@include voffset('80');
+@include voffset('100');
+@include voffset('150');
+
+.readonly {
+  background-color: #1a1a1a;
+  color: #c89619;
+  opacity: 1;
+}
+
+/* ==========================================================================
+make sure browsers use the pointer cursor for anchors, even with no href
+========================================================================== */
+
+a:hover {
+  cursor: pointer;
+}
+
+.hand {
+  cursor: pointer;
+}
+
+button.anchor-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  align-items: initial;
+  text-align: initial;
+  width: 100%;
+}
+
+a.anchor-btn:hover {
+  text-decoration: none;
+}
+
+/* ==========================================================================
+Parkiox Global Dark & Gold Theme for Entities, Tables & Forms
+========================================================================== */
+.view-routes {
+  background-color: #050505;
+  color: #f5b718;
+  min-height: calc(100vh - 120px);
+  padding-top: 0.5rem;
+}
+
+.view-routes > div,
+.view-routes .jh-card {
+  background-color: #050505;
+  color: #f5b718;
+}
+
+.view-routes h2,
+.view-routes h3,
+.view-routes h4,
+.view-routes h5,
+.view-routes label,
+.view-routes .form-label,
+.view-routes dt {
+  color: #f5b718 !important;
+}
+
+.view-routes dd {
+  color: #e0aa22 !important;
+}
+
+.view-routes .table-responsive {
+  background-color: #121212;
+  border: 1px solid rgba(245, 183, 24, 0.3);
+  border-radius: 14px;
+  padding: 0.5rem;
+}
+
+.view-routes .table {
+  --bs-table-bg: #121212;
+  --bs-table-striped-bg: #181818;
+  --bs-table-hover-bg: rgba(245, 183, 24, 0.08);
+  --bs-table-color: #f5b718;
+  --bs-table-border-color: rgba(245, 183, 24, 0.22);
+  color: #f5b718 !important;
+  margin-bottom: 0;
+
+  th {
+    background-color: #181818 !important;
+    color: #f5b718 !important;
+    border-bottom: 1px solid rgba(245, 183, 24, 0.4) !important;
+    font-weight: 700;
+  }
+
+  td {
+    color: #e0aa22 !important;
+    vertical-align: middle;
+  }
+}
+
+.view-routes .form-control,
+.view-routes .form-select {
+  background-color: #161616 !important;
+  border: 1px solid rgba(245, 183, 24, 0.42) !important;
+  color: #f5b718 !important;
+  border-radius: 10px;
+
+  &::placeholder {
+    color: #9e7715 !important;
+  }
+
+  &:focus {
+    background-color: #1a1a1a !important;
+    border-color: #f5b718 !important;
+    box-shadow: 0 0 0 0.2rem rgba(245, 183, 24, 0.2) !important;
+    color: #f5b718 !important;
+  }
+}
+
+.view-routes .btn-primary {
+  background-color: #f5b718 !important;
+  border-color: #f5b718 !important;
+  color: #080808 !important;
+  font-weight: 700;
+  border-radius: 10px;
+
+  &:hover {
+    filter: brightness(1.07);
+    color: #080808 !important;
+  }
+}
+
+.view-routes .btn-info,
+.view-routes .btn-secondary,
+.view-routes .btn-outline-secondary {
+  background-color: #181818 !important;
+  border-color: rgba(245, 183, 24, 0.45) !important;
+  color: #f5b718 !important;
+  border-radius: 10px;
+
+  &:hover {
+    background-color: rgba(245, 183, 24, 0.14) !important;
+    border-color: #f5b718 !important;
+    color: #f5b718 !important;
+  }
+}
+
+.view-routes .pagination .page-link {
+  background-color: #141414;
+  border-color: rgba(245, 183, 24, 0.3);
+  color: #f5b718;
+
+  &:hover {
+    background-color: rgba(245, 183, 24, 0.15);
+    color: #f5b718;
+  }
+}
+
+.view-routes .pagination .page-item.active .page-link {
+  background-color: #f5b718;
+  border-color: #f5b718;
+  color: #080808;
+  font-weight: 700;
+}
+
+.modal-content.bg-dark,
+.modal .modal-content {
+  background-color: #121212 !important;
+  color: #f5b718 !important;
+  border: 1px solid rgba(245, 183, 24, 0.45) !important;
+  border-radius: 16px;
+}
+
+.modal-header,
+.modal-footer {
+  border-color: rgba(245, 183, 24, 0.25) !important;
+}
+
+/* jhipster-needle-scss-add-main JHipster will add new css style */
+// Estilos globales de la aplicacion
