@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';.
+import React, { useEffect, useState } from 'react';
 
 import MenuItem from 'app/shared/layout/menus/menu-item';
 import { useAppSelector } from 'app/config/store';
