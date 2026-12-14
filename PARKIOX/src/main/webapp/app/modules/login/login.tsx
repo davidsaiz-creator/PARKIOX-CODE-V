@@ -29,3 +29,5 @@ export const Login = () => {
 };
 
 export default Login;
+
+// Pagina de inicio de sesion
