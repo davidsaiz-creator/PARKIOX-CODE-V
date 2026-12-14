@@ -209,4 +209,4 @@ public class Historial implements Serializable {
             ", observaciones='" + getObservaciones() + "'" +
             "}";
     }
-}
+} .
