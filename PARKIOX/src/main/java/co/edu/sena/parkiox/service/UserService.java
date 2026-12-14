@@ -306,3 +306,4 @@ public class UserService {
         return authorityRepository.findAll().stream().map(Authority::getName).toList();
     }
 }
+// Logica de gestion de usuarios
