@@ -29,3 +29,5 @@ export const useAppDispatch = () => useDispatch<AppDispatch>();
 export type AppThunk<ReturnType = void> = ThunkAction<ReturnType, IRootState, unknown, UnknownAction>;
 
 export default getStore;
+
+// Configuracion del store de Redux
