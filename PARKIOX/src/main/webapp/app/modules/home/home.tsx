@@ -947,3 +947,4 @@ export const Home = () => {
 };
 
 export default Home;
+// Pagina de inicio
