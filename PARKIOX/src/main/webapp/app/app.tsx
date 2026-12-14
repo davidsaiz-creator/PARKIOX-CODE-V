@@ -62,3 +62,5 @@ export const App = () => {
 };
 
 export default App;
+
+// Componente raiz de la aplicacion
