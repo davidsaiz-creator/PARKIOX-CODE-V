@@ -127,3 +127,4 @@ public class SecurityConfiguration {
         return http.build();
     }
 }
+// Reglas de seguridad y acceso a la API
