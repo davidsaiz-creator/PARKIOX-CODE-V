@@ -94,3 +94,5 @@ public class WebConfigurer implements ServletContextInitializer, WebServerFactor
         return new CorsFilter(source);
     }
 }
+
+// Configuracion del servidor web y CORS
