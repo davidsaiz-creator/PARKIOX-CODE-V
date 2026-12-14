@@ -156,3 +156,5 @@ export const { logoutSession, authError, clearAuth } = AuthenticationSlice.actio
 
 // Reducer
 export default AuthenticationSlice.reducer;
+
+// Estado de autenticacion del usuario
