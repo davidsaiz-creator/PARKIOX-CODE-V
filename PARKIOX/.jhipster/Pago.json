@@ -1,0 +1,62 @@
+{
+  "annotations": {
+    "changelogDate": "20231205220622"
+  },
+  "applications": ["parkiox"],
+  "fields": [
+    {
+      "fieldName": "monto",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "metodoPago",
+      "fieldType": "MetodoPago",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "NEQUI,PSE,TARJETA_CREDITO,TARJETA_DEBITO,EFECTIVO"
+    },
+    {
+      "fieldName": "estadoPago",
+      "fieldType": "EstadoPago",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PENDIENTE,APROBADO,RECHAZADO"
+    },
+    {
+      "fieldName": "referenciaExterna",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "fechaDeCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "procesadoEn",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "comprobanteUrl",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Pago",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "codigoReserva",
+      "otherEntityName": "reserva",
+      "relationshipName": "reserva",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

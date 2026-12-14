@@ -1,0 +1,64 @@
+{
+  "annotations": {
+    "changelogDate": "20231205215922"
+  },
+  "applications": ["parkiox"],
+  "fields": [
+    {
+      "fieldName": "nombreTarifa",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "descripcion",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "valor",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "estado",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "20"
+    },
+    {
+      "fieldName": "tipoVehiculo",
+      "fieldType": "TipoVehiculo",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "CARRO,MOTO,BICICLETA,CAMIONETA"
+    }
+  ],
+  "name": "Tarifa",
+  "relationships": [
+    {
+      "otherEntityName": "horarioTarifa",
+      "otherEntityRelationshipName": "tarifa",
+      "relationshipName": "horarioTarifa",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "registroEntradaSalida",
+      "otherEntityRelationshipName": "tarifa",
+      "relationshipName": "registroEntradaSalida",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityField": "nombre",
+      "otherEntityName": "sitio",
+      "relationshipName": "sitio",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

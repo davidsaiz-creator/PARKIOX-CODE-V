@@ -1,0 +1,32 @@
+{
+  "annotations": {
+    "changelogDate": "20231205215822"
+  },
+  "applications": ["parkiox"],
+  "fields": [
+    {
+      "fieldName": "urlFoto",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "fechaSubida",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "FotoEspacio",
+  "relationships": [
+    {
+      "otherEntityField": "numero",
+      "otherEntityName": "espacio",
+      "relationshipName": "espacio",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}
