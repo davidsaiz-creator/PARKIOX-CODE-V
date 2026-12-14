@@ -164,3 +164,4 @@ public class MailService {
         sendEmailSync(user.getEmail(), subject, content, false, false);
     }
 }
+// Envio de correos de la aplicacion
