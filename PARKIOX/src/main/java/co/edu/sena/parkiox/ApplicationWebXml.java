@@ -17,3 +17,5 @@ public class ApplicationWebXml extends SpringBootServletInitializer {
         return application.sources(ParkioxApp.class);
     }
 }
+
+// Configuracion para desplegar como WAR
