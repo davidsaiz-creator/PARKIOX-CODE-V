@@ -67,3 +67,4 @@ const AppRoutes = () => {
 };
 
 export default AppRoutes;
+// Definicion de las rutas del frontend
