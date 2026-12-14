@@ -214,3 +214,4 @@ const LoginModal = (props: ILoginModalProps) => {
 };
 
 export default LoginModal;
+// Ventana con el formulario de ingreso
