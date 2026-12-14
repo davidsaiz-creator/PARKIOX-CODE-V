@@ -1,0 +1,208 @@
+application {
+    config {
+        baseName parkiox
+        applicationType monolith
+        packageName co.edu.sena.parkiox
+        authenticationType jwt
+        databaseType sql
+        devDatabaseType postgresql
+        prodDatabaseType postgresql
+        cacheProvider no
+        buildTool maven
+        clientFramework react
+        enableTranslation false
+        nativeLanguage es
+        languages [es]
+        websocket false
+        testFrameworks [cucumber]
+        //entitySuffix false
+        jhiPrefix parkiox
+        reactive false
+        serverPort 8080
+        searchEngine false
+        clientTheme lux
+        clientThemeVariant primary
+        //dtoSuffix DTO
+        skipClient true
+    }
+    entities *
+}
+
+enum DiaSemana {
+    LUNES, MARTES, MIERCOLES, JUEVES, VIERNES, SABADO, DOMINGO
+}
+
+enum TipoDocumento {
+    CEDULA, TARJETA_IDENTIDAD, CEDULA_EXTRANJERIA, PASAPORTE
+}
+
+enum Rol {
+    ARRENDADOR, ARRENDATARIO
+}
+
+enum TipoVehiculo {
+    CARRO, MOTO, BICICLETA, CAMIONETA
+}
+
+enum EstadoReserva {
+    PENDIENTE, CONFIRMADA, CANCELADA, COMPLETADA
+}
+
+enum MetodoPago {
+    NEQUI, PSE, TARJETA_CREDITO, TARJETA_DEBITO, EFECTIVO
+}
+
+enum EstadoPago {
+    PENDIENTE, APROBADO, RECHAZADO
+}
+
+entity Usuario {
+    email String required unique maxlength(254)
+    password String required maxlength(60)
+    rol Rol required
+    fechaCreacion Instant required
+}
+
+entity Cuenta {
+    tipoDocumento TipoDocumento required
+    numeroDocumento String required unique maxlength(20)
+    primerNombre String required maxlength(255)
+    segundoNombre String maxlength(255)
+    primerApellido String required maxlength(255)
+    segundoApellido String maxlength(255)
+    telefono String required maxlength(20)
+    imagenPerfil String maxlength(255)
+}
+
+entity Vehiculo {
+    placa String required unique maxlength(10)
+    marca String required maxlength(100)
+    modelo String required maxlength(100)
+    tipoVehiculo TipoVehiculo required
+}
+
+entity CuentaVehiculo {
+    color String required maxlength(30)
+    urlTarjetaPropiedad String maxlength(255)
+    urlFoto String required maxlength(255)
+    fechaRegistro Instant required
+}
+
+entity Sitio {
+    nombre String required maxlength(100)
+    direccion String required maxlength(200)
+    telefono String required maxlength(20)
+    horarioApertura LocalTime required
+    horarioCierre LocalTime required
+    descripcion String maxlength(500)
+    urlCertificadoCtl String required maxlength(255)
+}
+
+entity FotoSitio {
+    urlFoto String required maxlength(255)
+    fechaSubida Instant required
+}
+
+entity Espacio {
+    numero String required maxlength(20)
+    largo BigDecimal
+    ancho BigDecimal
+    alturaMaxima BigDecimal
+    tipoVehiculo TipoVehiculo required
+}
+
+entity FotoEspacio {
+    urlFoto String required maxlength(255)
+    fechaSubida Instant required
+}
+
+entity Tarifa {
+    nombreTarifa String required maxlength(50)
+    descripcion String maxlength(255)
+    valor BigDecimal required
+    estado String required maxlength(20)
+    tipoVehiculo TipoVehiculo required
+}
+
+entity HorarioTarifa {
+    diaSemana DiaSemana required
+    horaInicio LocalTime required
+    horaFin LocalTime required
+}
+
+entity Reserva {
+    codigoReserva String required unique maxlength(50)
+    fechaReserva Instant required
+    fechaInicio Instant required
+    fechaFin Instant required
+    valorTotal BigDecimal required
+    estado EstadoReserva required
+    observaciones String maxlength(255)
+    fechaCancelacion Instant
+}
+
+entity Favorito {
+    guardadoEn Instant required
+}
+
+entity RegistroEntradaSalida {
+    fechaHoraEntrada Instant required
+    fechaHoraSalida Instant required
+    montoCobrado BigDecimal required
+}
+
+entity Historial {
+    creadoEn Instant required
+    entradaReal Instant required
+    salidaReal Instant required
+    metodoAcceso String maxlength(50)
+    observaciones String maxlength(500)
+}
+
+entity Resena {
+    calificacion Integer required min(1) max(5)
+    comentario String required maxlength(500)
+    creadoEn Instant required
+}
+
+entity Pago {
+    monto BigDecimal required
+    metodoPago MetodoPago required
+    estadoPago EstadoPago required
+    referenciaExterna String required maxlength(100)
+    fechaDeCreacion Instant required
+    procesadoEn Instant required
+    comprobanteUrl String maxlength(255)
+}
+
+relationship OneToOne {
+    Cuenta{usuario(email) required} to Usuario
+}
+
+relationship OneToMany {
+    Cuenta to CuentaVehiculo{cuenta(numeroDocumento) required}
+    Vehiculo to CuentaVehiculo{vehiculo(placa) required}
+    Sitio to FotoSitio{sitio(nombre) required}
+    Sitio to Espacio{sitio(nombre) required}
+    Espacio to FotoEspacio{espacio(numero) required}
+    Sitio to Tarifa{sitio(nombre) required}
+    Tarifa to HorarioTarifa{tarifa(nombreTarifa) required}
+    Cuenta to Reserva{cuenta(numeroDocumento) required}
+    Vehiculo to Reserva{vehiculo(placa) required}
+    Espacio to Reserva{espacio(numero) required}
+    Sitio to Favorito{sitio(nombre) required}
+    Usuario to Favorito{usuario(email) required}
+    Espacio to RegistroEntradaSalida{espacio(numero) required}
+    Tarifa to RegistroEntradaSalida{tarifa(nombreTarifa) required}
+    Vehiculo to RegistroEntradaSalida{vehiculo(placa) required}
+    RegistroEntradaSalida to Historial{registroEntradaSalida required}
+    Reserva to Historial{reserva(codigoReserva) required}
+    Usuario to Historial{usuario(email) required}
+    Reserva to Resena{reserva(codigoReserva) required}
+    Sitio to Resena{sitio(nombre) required}
+    Reserva to Pago{reserva(codigoReserva) required}
+}
+
+paginate Sitio, Espacio, Reserva, Pago, Historial, Resena, RegistroEntradaSalida with pagination
+service all with serviceClass
+filter Sitio, Espacio, Reserva, Pago

@@ -1,0 +1,48 @@
+{
+  "annotations": {
+    "changelogDate": "20231205220522"
+  },
+  "applications": ["parkiox"],
+  "fields": [
+    {
+      "fieldName": "calificacion",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required", "min", "max"],
+      "fieldValidateRulesMax": "5",
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "comentario",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "creadoEn",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "Resena",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "codigoReserva",
+      "otherEntityName": "reserva",
+      "relationshipName": "reserva",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "nombre",
+      "otherEntityName": "sitio",
+      "relationshipName": "sitio",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

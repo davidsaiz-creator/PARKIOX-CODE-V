@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "include": [
+    "vite.config.ts",
+    "vitest.config.ts",
+    "postcss.config.ts",
+    "src/main/webapp/app/**/*.spec.ts",
+    "src/main/webapp/app/**/*.spec.tsx",
+    "src/main/webapp/app/setup-tests.ts"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "annotations": {
+    "changelogDate": "20231205215122"
+  },
+  "applications": ["parkiox"],
+  "fields": [
+    {
+      "fieldName": "email",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "254"
+    },
+    {
+      "fieldName": "password",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "60"
+    },
+    {
+      "fieldName": "rol",
+      "fieldType": "Rol",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ARRENDADOR,ARRENDATARIO"
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "Usuario",
+  "relationships": [
+    {
+      "otherEntityName": "favorito",
+      "otherEntityRelationshipName": "usuario",
+      "relationshipName": "favorito",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "historial",
+      "otherEntityRelationshipName": "usuario",
+      "relationshipName": "historial",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

@@ -1,0 +1,60 @@
+{
+  "annotations": {
+    "changelogDate": "20231205220322"
+  },
+  "applications": ["parkiox"],
+  "fields": [
+    {
+      "fieldName": "fechaHoraEntrada",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaHoraSalida",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "montoCobrado",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "RegistroEntradaSalida",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "historial",
+      "otherEntityRelationshipName": "registroEntradaSalida",
+      "relationshipName": "historial",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityField": "numero",
+      "otherEntityName": "espacio",
+      "relationshipName": "espacio",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "nombreTarifa",
+      "otherEntityName": "tarifa",
+      "relationshipName": "tarifa",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "placa",
+      "otherEntityName": "vehiculo",
+      "relationshipName": "vehiculo",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

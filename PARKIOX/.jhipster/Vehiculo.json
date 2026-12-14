@@ -1,0 +1,58 @@
+{
+  "annotations": {
+    "changelogDate": "20231205215322"
+  },
+  "applications": ["parkiox"],
+  "fields": [
+    {
+      "fieldName": "placa",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "10"
+    },
+    {
+      "fieldName": "marca",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "modelo",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "tipoVehiculo",
+      "fieldType": "TipoVehiculo",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "CARRO,MOTO,BICICLETA,CAMIONETA"
+    }
+  ],
+  "name": "Vehiculo",
+  "relationships": [
+    {
+      "otherEntityName": "cuentaVehiculo",
+      "otherEntityRelationshipName": "vehiculo",
+      "relationshipName": "cuentaVehiculo",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "reserva",
+      "otherEntityRelationshipName": "vehiculo",
+      "relationshipName": "reserva",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "registroEntradaSalida",
+      "otherEntityRelationshipName": "vehiculo",
+      "relationshipName": "registroEntradaSalida",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

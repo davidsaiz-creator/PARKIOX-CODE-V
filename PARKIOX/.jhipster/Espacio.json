@@ -1,0 +1,68 @@
+{
+  "annotations": {
+    "changelogDate": "20231205215722"
+  },
+  "applications": ["parkiox"],
+  "fields": [
+    {
+      "fieldName": "numero",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "20"
+    },
+    {
+      "fieldName": "largo",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "ancho",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "alturaMaxima",
+      "fieldType": "BigDecimal"
+    },
+    {
+      "fieldName": "tipoVehiculo",
+      "fieldType": "TipoVehiculo",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "CARRO,MOTO,BICICLETA,CAMIONETA"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Espacio",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "fotoEspacio",
+      "otherEntityRelationshipName": "espacio",
+      "relationshipName": "fotoEspacio",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "reserva",
+      "otherEntityRelationshipName": "espacio",
+      "relationshipName": "reserva",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "registroEntradaSalida",
+      "otherEntityRelationshipName": "espacio",
+      "relationshipName": "registroEntradaSalida",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityField": "nombre",
+      "otherEntityName": "sitio",
+      "relationshipName": "sitio",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

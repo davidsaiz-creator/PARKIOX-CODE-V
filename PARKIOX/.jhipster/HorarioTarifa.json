@@ -1,0 +1,37 @@
+{
+  "annotations": {
+    "changelogDate": "20231205220022"
+  },
+  "applications": ["parkiox"],
+  "fields": [
+    {
+      "fieldName": "diaSemana",
+      "fieldType": "DiaSemana",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "LUNES,MARTES,MIERCOLES,JUEVES,VIERNES,SABADO,DOMINGO"
+    },
+    {
+      "fieldName": "horaInicio",
+      "fieldType": "LocalTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "horaFin",
+      "fieldType": "LocalTime",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "name": "HorarioTarifa",
+  "relationships": [
+    {
+      "otherEntityField": "nombreTarifa",
+      "otherEntityName": "tarifa",
+      "relationshipName": "tarifa",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}
