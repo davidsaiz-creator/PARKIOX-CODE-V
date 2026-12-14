@@ -65,3 +65,5 @@ export const hasAnyAuthority = (authorities: string[], hasAnyAuthorities: string
  * checked and an error message is shown if the user is not authorized.
  */
 export default PrivateRoute;
+
+// Proteccion de rutas segun el rol
