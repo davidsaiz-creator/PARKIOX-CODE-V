@@ -23,21 +23,18 @@ a {
   }
 }
 
-* {
+*,
+*::before,
+*::after {
   -moz-box-sizing: border-box;
   box-sizing: border-box;
-  &:after,
-  &::before {
-    -moz-box-sizing: border-box;
-    box-sizing: border-box;
-  }
 }
 
 .app-container {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  padding-top: 60px; // o 85px si tu navbar mide eso
+  padding-top: 90px; // Espacio suficiente para que el navbar fijo no tape los títulos
   padding-bottom: 0;
   background-color: #050505;
 
@@ -55,6 +52,7 @@ a {
       border: 1px solid rgba(245, 183, 24, 0.3);
       border-radius: 14px;
     }
+
     .view-routes {
       > div {
         min-height: 100%;
@@ -94,10 +92,12 @@ Custom button styles
   border-color: transparent;
   padding: 0.5rem;
   line-height: 1rem;
+
   &:hover {
     background-color: transparent;
     border-color: transparent;
   }
+
   &:focus {
     -webkit-box-shadow: none;
     box-shadow: none;
@@ -163,8 +163,8 @@ Generic styles
 /* padding helpers */
 
 @mixin pad($size, $side) {
-  @if $size== '' {
-    @if $side== '' {
+  @if $size == '' {
+    @if $side == '' {
       .pad {
         padding: 10px !important;
       }
@@ -174,7 +174,7 @@ Generic styles
       }
     }
   } @else {
-    @if $side== '' {
+    @if $side == '' {
       .pad-#{$size} {
         padding: #{$size}px !important;
       }
@@ -233,7 +233,7 @@ Generic styles
 @include pad('100', 'left');
 
 @mixin no-padding($side) {
-  @if $side== 'all' {
+  @if $side == 'all' {
     .no-padding {
       padding: 0 !important;
     }
@@ -257,7 +257,7 @@ Generic styles
 }
 
 @mixin voffset($size) {
-  @if $size== '' {
+  @if $size == '' {
     .voffset {
       margin-top: 2px !important;
     }
@@ -317,6 +317,7 @@ Parkiox Global Dark & Gold Theme for Entities, Tables & Forms
   background-color: #050505;
   color: #f5b718;
   min-height: calc(100vh - 120px);
+  padding-top: 0.5rem;
 }
 
 .view-routes > div,
