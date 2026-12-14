@@ -402,3 +402,4 @@ export const RegisterPage = () => {
 };
 
 export default RegisterPage;
+// Formulario de registro de usuarios
