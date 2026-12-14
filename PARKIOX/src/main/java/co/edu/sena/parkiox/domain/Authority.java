@@ -6,7 +6,7 @@ import jakarta.validation.constraints.*;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
-import org.springframework.data.domain.Persistable;
+import org.springframework.data.domain.Persistable;.
 
 /**
  * A Authority.
