@@ -175,4 +175,4 @@ public class CuentaVehiculo implements Serializable {
             ", fechaRegistro='" + getFechaRegistro() + "'" +
             "}";
     }
-} .
+} 
