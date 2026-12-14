@@ -1,10 +1,21 @@
-
-  ${AnsiColor.GREEN}      ██╗${AnsiColor.CYAN} ██╗   ██╗ ████████╗ ███████╗   ██████╗ ████████╗ ████████╗ ███████╗
-  ${AnsiColor.GREEN}      ██║${AnsiColor.CYAN} ██║   ██║ ╚══██╔══╝ ██╔═══██╗ ██╔════╝ ╚══██╔══╝ ██╔═════╝ ██╔═══██╗
-  ${AnsiColor.GREEN}      ██║${AnsiColor.CYAN} ████████║    ██║    ███████╔╝ ╚█████╗     ██║    ██████╗   ███████╔╝
-  ${AnsiColor.GREEN}██╗   ██║${AnsiColor.CYAN} ██╔═══██║    ██║    ██╔════╝   ╚═══██╗    ██║    ██╔═══╝   ██╔══██║
-  ${AnsiColor.GREEN}╚██████╔╝${AnsiColor.CYAN} ██║   ██║ ████████╗ ██║       ██████╔╝    ██║    ████████╗ ██║  ╚██╗
-  ${AnsiColor.GREEN} ╚═════╝ ${AnsiColor.CYAN} ╚═╝   ╚═╝ ╚═══════╝ ╚═╝       ╚═════╝     ╚═╝    ╚═══════╝ ╚═╝   ╚═╝
-
-${AnsiColor.BRIGHT_BLUE}:: JHipster 🤓  :: Running Spring Boot ${spring-boot.version} :: Startup profile(s) ${spring.profiles.active} ::
-:: https://www.jhipster.tech ::${AnsiColor.DEFAULT}
+${AnsiColor.BRIGHT_YELLOW}
+                   . - ~ ~ ~ - .
+               . '   . - ~ - .   ' .
+             /     /   _____   \     \
+            |     |   |  __ \   |     |
+            |     |   | |__) |  |     |
+            |     |   |  ___/   |     |
+            |      \  | |      /      |
+             \      \ |_|     /      /
+              ' .    \ [🚗]  /    . '
+                  ' - . \ / . - '
+                        'V'
+${AnsiColor.YELLOW}
+       ██████╗  █████╗ ██████╗ ██╗  ██╗██╗ ██████╗ ██╗  ██╗
+       ██╔══██╗██╔══██╗██╔══██╗██║ ██╔╝██║██╔═══██╗╚██╗██╔╝
+       ██████╔╝███████║██████╔╝█████╔╝ ██║██║   ██║ ╚███╔╝ 
+       ██╔═══╝ ██╔══██║██╔══██╗██╔═██╗ ██║██║   ██║ ██╔██╗ 
+       ██║     ██║  ██║██║  ██║██║  ██╗██║╚██████╔╝██╔╝ ██╗
+       ╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝ ╚═════╝ ╚═╝  ╚═╝
+${AnsiColor.BRIGHT_WHITE}         :: Gestión Inteligente de Parqueaderos ::
+${AnsiColor.DEFAULT}
